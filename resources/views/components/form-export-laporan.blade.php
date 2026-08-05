@@ -41,12 +41,14 @@
                 <small class="text-danger">{{ $message }}</small>
                 @enderror
             </div>
-            <div class="form-group mt-1 d-flex align-items-center gap-1">
-                <label for="is_completed" class="form-label">
-                    Download Dengan Items
-                    <input type="checkbox" name="is_completed" id="is_completed">
-                </label>
-            </div>
+            <div class="form-group mt-2">
+    <label class="form-label">Mode Export</label>
+
+    <select name="mode" class="form-control">
+        <option value="basic">Basic (tanpa produk)</option>
+        <option value="detail">Detail (dengan produk, qty, varian)</option>
+    </select>
+</div>
         </div>
         <div class="modal-footer">
             <button type="button" class="btn btn-white" data-bs-dismiss="modal">Batal</button>

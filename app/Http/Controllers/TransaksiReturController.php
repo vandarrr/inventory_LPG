@@ -17,89 +17,209 @@ class TransaksiReturController extends Controller
     public function index()
     {
         $pageTitle = $this->pageTitle;
+
         $search = request()->query('search');
+
         $perPage = request()->query('perPage') ?? 10;
 
         $query = TransaksiRetur::query();
 
         if($search) {
-            $query->where('nomor_Retur', 'like', '%' . $search . '%')
-                ->orwhereHas('transaksi', function ($q) use ($search) {
-                    $q->where('nomor_transaksi', 'like', '%' . $search . '%')
-                        ->orWhere('pengirim', 'like', '%' . $search . '%');
+
+            $query->where(
+                    'nomor_retur',
+                    'like',
+                    '%' . $search . '%'
+                )
+                ->orWhereHas('transaksi', function ($q) use ($search) {
+
+                    $q->where(
+                            'nomor_transaksi',
+                            'like',
+                            '%' . $search . '%'
+                        )
+                        ->orWhere(
+                            'pengirim',
+                            'like',
+                            '%' . $search . '%'
+                        );
+
                 });
+
         }
 
-        $retur = $query->orderBy('created_at', 'DESC')->paginate($perPage)->appends(request()->query());
-        return view('transaksi-retur.index', compact('pageTitle', 'retur'));
+        $retur = $query
+            ->orderBy('created_at', 'DESC')
+            ->paginate($perPage)
+            ->appends(request()->query());
+
+        return view(
+            'transaksi-retur.index',
+            compact('pageTitle', 'retur')
+        );
     }
 
-    public function create(){
+    public function create()
+    {
         $pageTitle = $this->pageTitle;
-        return view('transaksi-retur.create', compact('pageTitle'));
+
+        return view(
+            'transaksi-retur.create',
+            compact('pageTitle')
+        );
     }
 
     public function store(Request $request)
-{
-    $nomorTransaksi = $request->nomor_transaksi;
-    $items = $request->items;
-    $nomorRetur = TransaksiRetur::generateNomorRetur();
+    {
 
-    $totalQty = array_sum(array_column($items, 'qty'));
-    $totalHarga = array_sum(array_column($items, 'sub_total'));
+        $nomorTransaksi = $request->nomor_transaksi;
 
-    $transaksi = TransaksiRetur::create([
-        'nomor_retur'       => $nomorRetur,
-        'nomor_transaksi'   => $nomorTransaksi,
-        'jumlah_barang'     => $totalQty,
-        'jumlah_harga'      => $totalHarga,
-        'petugas'           => Auth::user()->name
-    ]);
+        $items = $request->items;
 
-    foreach ($items as $item) {
+        $nomorRetur = TransaksiRetur::generateNomorRetur();
 
-        $varian = VarianProduk::where('nomor_sku', $item['nomor_sku'])->first();
+        $totalQty = array_sum(
+            array_column($items, 'qty')
+        );
 
-        if (!$varian) continue;
+        $totalHarga = array_sum(
+            array_column($items, 'sub_total')
+        );
 
-        TransaksiReturItem::create([
-            'transaksi_retur_id' => $transaksi->id,
-            'produk'             => $varian->produk->nama_produk,
-            'varian'             => $varian->nama_varian,
-            'nomor_batch'        => $item['nomor_batch'],
-            'nomor_sku'          => $item['nomor_sku'],
-            'qty'                => $item['qty'],
-            'sub_total'          => $item['sub_total'],
-            'harga'              => $item['harga'],
-            'note'               => $item['note'],
+        $transaksi = TransaksiRetur::create([
+
+            'nomor_retur' => $nomorRetur,
+
+            'nomor_transaksi' => $nomorTransaksi,
+
+            'jumlah_barang' => $totalQty,
+
+            'jumlah_harga' => $totalHarga,
+
+            'petugas' => Auth::user()->name
+
         ]);
 
-        $varian->decrement('stok_varian', $item['qty']);
+        foreach ($items as $item) {
 
-        KartuStok::create([
-            'nomor_transaksi' => $nomorRetur,
-            'jenis_transaksi' => 'retur',
-            'nomor_sku'       => $item['nomor_sku'],
-            'jumlah_keluar'   => $item['qty'],
-            'stok_akhir'      => $varian->stok_varian,
-            'petugas'         => Auth::user()->name
+            $varian = VarianProduk::where(
+                'nomor_sku',
+                $item['nomor_sku']
+            )->first();
+
+            if (!$varian) {
+                continue;
+            }
+
+            TransaksiReturItem::create([
+
+                'transaksi_retur_id' => $transaksi->id,
+
+                'produk' => $varian->produk->nama_produk,
+
+                'varian' => $varian->nama_varian,
+
+                'nomor_batch' => $item['nomor_batch'],
+
+                'nomor_sku' => $item['nomor_sku'],
+
+                'qty' => $item['qty'],
+
+                'sub_total' => $item['sub_total'],
+
+                'harga' => $item['harga'],
+
+                'note' => $item['note'],
+
+            ]);
+
+            $varian->decrement(
+                'stok_varian',
+                $item['qty']
+            );
+
+            KartuStok::create([
+
+                'nomor_transaksi' => $nomorRetur,
+
+                'jenis_transaksi' => 'retur',
+
+                'nomor_sku' => $item['nomor_sku'],
+
+                'jumlah_keluar' => $item['qty'],
+
+                'stok_akhir' => $varian->stok_varian,
+
+                'petugas' => Auth::user()->name
+
+            ]);
+        }
+
+        toast()->success(
+            'Transaksi Retur Berhasil Disimpan'
+        );
+
+        return response()->json([
+
+            'success' => true,
+
+            'redirect_url' => route(
+                'transaksi-retur.create'
+            )
+
         ]);
     }
-    toast()->success('Transaksi Retur Berhasil Disimpan');
-    return response()->json([
-        'success'       => true,
-        'redirect_url'  => route('transaksi-retur.create')
-    ]);
-}
 
     public function show($nomor_retur)
     {
-        $pageTitle = "Detail " . $this->pageTitle;
-        $transaksi = TransaksiRetur::with('transaksi', 'items')->where('nomor_retur', $nomor_retur)->first();
-        $transaksi->tanggal_retur = Carbon::parse($transaksi->created_at)->locale('id')->translatedFormat(' l, d F Y');
-        $transaksi->jumlah_barang = $transaksi->items->sum('qty');
 
-        return view('transaksi-retur.show', compact('transaksi', 'pageTitle'));
+        $pageTitle = "Detail " . $this->pageTitle;
+
+        $transaksi = TransaksiRetur::with(
+                'transaksi',
+                'items'
+            )
+            ->where(
+                'nomor_retur',
+                $nomor_retur
+            )
+            ->first();
+
+        $transaksi->tanggal_retur = Carbon::parse(
+            $transaksi->created_at
+        )->locale('id')->translatedFormat(
+            ' l, d F Y'
+        );
+
+        $transaksi->jumlah_barang = $transaksi
+            ->items
+            ->sum('qty');
+
+        return view(
+            'transaksi-retur.show',
+            compact('transaksi', 'pageTitle')
+        );
     }
-    
+
+    // ================= CLEAN DATA =================
+    public function clean()
+    {
+
+        $deleted = TransaksiRetur::where(
+                'created_at',
+                '<',
+                now()->subDays(2)
+            )
+            ->delete();
+
+        return response()->json([
+
+            'success' => true,
+
+            'message' =>
+                $deleted .
+                ' data transaksi retur berhasil dihapus'
+
+        ]);
+    }
 }

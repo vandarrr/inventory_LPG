@@ -2,82 +2,157 @@
 @section('page_title', $pageTitle)
 
 @section('content')
-<div class="card py-5">
-    <div class="card-body">
 
-        <form class="row col-12 justify-content-between" id="form-add-produk">
-            <div class="alert  d-none" id="alert-danger" style="box-shadow: none !important"></div>
+<div class="bg-gray-100 min-h-screen p-4">
 
-            <div class="row">
-                <div class="form-group w-25">
-                    <label for="penerima" class="form-label">Penerima</label>
-                    <input type="text" name="penerima" id="penerima" class="form-control">
+    <div class="bg-white rounded-4 shadow-sm p-4">
+
+        <h4 class="fw-bold mb-4"></h4>
+
+        <form id="form-add-produk">
+
+            <div class="alert alert-danger d-none mb-4"
+                 id="alert-danger"></div>
+
+            {{-- ================= FORM HEADER ================= --}}
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="form-label">Penerima</label>
+
+                    <input type="text"
+                           name="penerima"
+                           id="penerima"
+                           class="form-control rounded-3">
                 </div>
 
-                <div class="form-group w-25">
-                    <label for="kontak" class="form-label">Kontak</label>
-                    <input type="text" name="kontak" id="kontak" class="form-control">
+                <div class="col-md-3">
+                    <label class="form-label">Kontak</label>
+
+                    <input type="text"
+                           name="kontak"
+                           id="kontak"
+                           class="form-control rounded-3">
                 </div>
 
-                <div class="form-group mt-1">
-                    <label for="keterangan" class="form-label">Keterangan</label>
-                    <textarea name="keterangan" id="keterangan" cols="30" rows="2" class="form-control"></textarea>
+                <div class="col-md-6">
+                    <label class="form-label">Keterangan</label>
+
+                    <textarea name="keterangan"
+                              id="keterangan"
+                              rows="2"
+                              class="form-control rounded-3"></textarea>
                 </div>
+
             </div>
 
-            <div class="row mt-5">
-                <div class="col-4">
-                    <label for="select-produk" class="form-label">Pilih Produk</label>
-                    <select id="select-produk" class="form-control border py-3"></select>
+            {{-- ================= FORM PRODUK ================= --}}
+            <div class="row g-3 mt-4 align-items-end">
+
+                <div class="col-md-4">
+                    <label class="form-label">Produk</label>
+
+                    <select id="select-produk"
+                            class="form-control rounded-3"></select>
                 </div>
-                <div class="col-2">
-                    <label for="qty" class="form-label">Qty</label>
-                    <input type="number" name="qty" id="qty" class="form-control">
+
+                <div class="col-md-2">
+                    <label class="form-label">Qty</label>
+
+                    <input type="number"
+                           name="qty"
+                           id="qty"
+                           class="form-control rounded-3">
                 </div>
-                <div class="col-2">
-                    <label for="stok" class="form-label">Stok Tersedia</label>
-                    <input type="number" name="stok" id="stok" class="form-control" readonly>
+
+                <div class="col-md-2">
+                    <label class="form-label">Stok</label>
+
+                    <input type="number"
+                           name="stok"
+                           id="stok"
+                           class="form-control rounded-3"
+                           readonly>
                 </div>
-                <div class="col-2">
-                    <label for="harga" class="form-label">Harga</label>
-                    <input type="number" name="harga" id="harga" class="form-control" readonly>
+
+                <div class="col-md-2">
+                    <label class="form-label">Harga</label>
+
+                    <input type="number"
+                           name="harga"
+                           id="harga"
+                           class="form-control rounded-3"
+                           readonly>
                 </div>
-                <div class="col-2">
-                    <label for="btn-add" class="form-label">&nbsp;</label>
-                    <button type="submit" class="btn btn-dark btn-round w-100" id="btn-add">Tambahkan</button>
+
+                <div class="col-md-2">
+                    <button type="submit"
+                            class="btn w-100 text-white rounded-3"
+                            style="background: #16a34a;">
+                        + Tambah
+                    </button>
                 </div>
+
             </div>
+
         </form>
 
-        <table class="table mt-5" id="table-produk">
-            <thead>
-                <tr>
-                    <th class="text-center" style="width: 15px">No</th>
-                    <th>Produk</th>
-                    <th>Qty</th>
-                    <th>Harga</th>
-                    <th>Sub Total</th>
-                    <th>Opsi</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-            <tfoot>
-                <tr>
-                    <th colspan="5" class="text-end">Grand Total</th>
-                    <th id="grand-total">0</th>
-                </tr>
-                <tr>
-                    <th colspan="6" class="text-end">
-                        <form id='form-transaksi'>
-                            <button type="submit" class="btn btn-primary">Simpan Transaksi</button>
-                        </form>
-                    </th>
-                </tr>
-            </tfoot>
-        </table>
+        {{-- ================= TABLE ================= --}}
+        <div class="table-responsive mt-5">
+
+            <table class="table table-bordered align-middle"
+                   id="table-produk">
+
+                <thead class="table-light">
+                    <tr>
+                        <th class="text-center">No</th>
+                        <th>Produk</th>
+                        <th>Qty</th>
+                        <th>Harga</th>
+                        <th>Sub Total</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+
+                <tfoot>
+
+                    <tr>
+                        <th colspan="5" class="text-end">
+                            Grand Total
+                        </th>
+
+                        <th id="grand-total">0</th>
+                    </tr>
+
+                    <tr>
+                        <th colspan="6" class="text-end">
+
+                            <form id="form-transaksi">
+
+                                <button type="submit"
+                                        class="btn text-white px-4 py-2 rounded-3"
+                                        style="background: #2563eb;">
+
+                                    Simpan Transaksi
+
+                                </button>
+
+                            </form>
+
+                        </th>
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
 
     </div>
 </div>
+
 @endsection
 
 @push('script')
@@ -87,12 +162,12 @@ $(document).ready(function() {
     const numberFormat = new Intl.NumberFormat('id-ID');
 
     let selectedProduk = [];
-    let selectedOption = null; // ✅ WAJIB
+    let selectedOption = null;
 
     // ================= SELECT2 =================
     $('#select-produk').select2({
         placeholder: 'Pilih produk',
-        theme: 'bootstrap-5',
+        theme: 'default',
         ajax: {
             url: "{{ route('get-data.varian-produk') }}",
             dataType: 'json',
@@ -115,7 +190,8 @@ $(document).ready(function() {
     });
 
     $('#select-produk').on('select2:select', function(e){
-         let data = e.params.data; // 🔥 WAJIB
+
+        let data = e.params.data;
 
         $("#harga").val(data.harga);
         $("#stok").val(data.stok);
@@ -123,43 +199,60 @@ $(document).ready(function() {
         selectedOption = data;
     });
 
-    // ================= SUBMIT =================
+    // ================= TAMBAH PRODUK =================
     $("#form-add-produk").on("submit", function(e) {
+
         e.preventDefault();
 
         let qty = parseInt($("#qty").val()) || 0;
         let harga = parseInt($("#harga").val()) || 0;
 
         if(!selectedOption || !selectedOption.id || qty < 1 || harga < 1) {
-            alert("Input belum lengkap");
+
+            swal({
+                icon: 'warning',
+                title: 'Input belum lengkap',
+                text: 'Semua field wajib diisi'
+            });
+
             return;
         }
 
         let sub_total = qty * harga;
 
-        let existingItem = selectedProduk.find(item => item.nomor_sku === selectedOption.nomor_sku);
+        let existingItem = selectedProduk.find(
+            item => item.nomor_sku === selectedOption.nomor_sku
+        );
 
         if(existingItem) {
-            existingItem.qty = parseInt(existingItem.qty) + parseInt(qty);
-            existingItem.harga = parseInt(harga); // ✅ update harga ke harga terbaru
-            existingItem.sub_total = existingItem.qty * existingItem.harga; // ✅ hitung ulang sub_total
+
+            existingItem.qty =
+                parseInt(existingItem.qty) + parseInt(qty);
+
+            existingItem.harga = parseInt(harga);
+
+            existingItem.sub_total =
+                existingItem.qty * existingItem.harga;
+
         } else {
+
             selectedProduk.push({
                 nomor_sku: selectedOption.nomor_sku,
-                 nomor_batch: selectedOption.nomor_batch ?? null,
+                nomor_batch: selectedOption.nomor_batch ?? null,
                 text: selectedOption.text,
                 qty: qty,
                 harga: harga,
-                sub_total: sub_total, // ✅ konsisten
-            })
-        }
-        
+                sub_total: sub_total,
+            });
 
-        // reset input
+        }
+
+        // ================= RESET INPUT =================
         $("#select-produk").val(null).trigger('change');
         $("#qty").val('');
         $("#stok").val('');
         $("#harga").val('');
+
         selectedOption = null;
 
         renderTable();
@@ -167,7 +260,9 @@ $(document).ready(function() {
 
     // ================= RENDER TABLE =================
     function renderTable() {
+
         let tableBody = $("#table-produk tbody");
+
         tableBody.empty();
 
         let grandTotal = 0;
@@ -179,49 +274,93 @@ $(document).ready(function() {
             tableBody.append(`
                 <tr>
                     <td class="text-center">${index + 1}</td>
+
                     <td>${item.text}</td>
+
                     <td>${item.qty}</td>
-                    <td>${numberFormat.format(item.harga)}</td>
-                    <td>${numberFormat.format(item.sub_total)}</td>
+
                     <td>
-                    <button class="btn btn-danger btn-round btn-delete btn-icon" data-nomor-sku="${item.nomor_sku}">
-                        <i class="fas fa-trash"></i>
-                    </button>
+                        Rp. ${numberFormat.format(item.harga)}
+                    </td>
+
+                    <td>
+                        Rp. ${numberFormat.format(item.sub_total)}
+                    </td>
+
+                    <td class="text-center">
+                        <button
+                            class="btn btn-danger btn-sm rounded-3 btn-delete"
+                            data-nomor-sku="${item.nomor_sku}">
+
+                            Hapus
+
+                        </button>
                     </td>
                 </tr>
             `);
+
         });
 
-        $(document).on("click"," .btn-delete", function() {
+        // ================= DELETE =================
+        $(document)
+        .off("click", ".btn-delete")
+        .on("click", ".btn-delete", function() {
+
             let nomorSku = $(this).data("nomor-sku");
-            selectedProduk = selectedProduk.filter(item => item.nomor_sku !== nomorSku);
+
+            selectedProduk = selectedProduk.filter(
+                item => item.nomor_sku !== nomorSku
+            );
+
             renderTable();
+
         });
 
+        // ================= EMPTY TABLE =================
         if(selectedProduk.length === 0) {
-            tableBody.append(`<tr><td colspan="7" class="text-center">Tidak ada data</td></tr>`);
+
+            tableBody.append(`
+                <tr>
+                    <td colspan="6"
+                        class="text-center text-muted">
+
+                        Belum ada data
+
+                    </td>
+                </tr>
+            `);
+
         }
 
-        $("#grand-total").text(numberFormat.format(grandTotal));
+        $("#grand-total").text(
+            numberFormat.format(grandTotal)
+        );
     }
 
     renderTable();
 
+    // ================= SIMPAN TRANSAKSI =================
     $("#form-transaksi").on("submit", function (e) {
+
         e.preventDefault();
+
         if(selectedProduk.length === 0 ){
+
             swal({
                 icon: 'warning',
                 title: 'Perhatian',
-                text: 'Wajib menuliskan 1 produk yang dicatat',
-                timer:3000 
-            })
+                text: 'Wajib menuliskan minimal 1 produk',
+            });
+
             return;
         }
 
         $.ajax({
+
             method: "POST",
+
             url: "{{ route('transaksi-keluar.store') }}",
+
             data: {
                 _token: "{{ csrf_token() }}",
                 items: selectedProduk,
@@ -229,34 +368,47 @@ $(document).ready(function() {
                 kontak: $("#kontak").val(),
                 keterangan: $("#keterangan").val(),
             },
+
             success: function(response) {
+
                 window.location.href = response.redirect_url;
 
             },
+
             error: function(xhr) {
+
                 const errors = xhr.responseJSON?.errors;
-                console.log(errors);
+
                 if(errors){
                     renderError(errors);
-                    return;
                 }
+
             }
+
         });
+
     });
 
+    // ================= ERROR =================
     function renderError(errors) {
+
         let alertBox = $("#alert-danger");
+
         alertBox.empty();
+
         Object.values(errors).forEach(err => {
+
             err.forEach(msg => {
-                alertBox.append(`<p>${msg}</p>`);
-            })
-        })
-        
-        alertBox.removeClass('d-none').show();
+
+                alertBox.append(`<div>${msg}</div>`);
+
+            });
+
+        });
+
+        alertBox.removeClass('d-none').fadeIn();
+
     }
-
-
 
 });
 </script>

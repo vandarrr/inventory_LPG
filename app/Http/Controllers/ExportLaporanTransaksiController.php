@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use App\Models\Transaksi;
 use App\Exports\ExportBasicLaporanTransaksi;
 use App\Exports\ExportDetailLaporanTransaksi;
-use App\Models\Transaksi;
 use App\Http\Requests\ExportLaporanTransaksiRequest;
-use PhpOffice\PhpSpreadsheet\Spreadsheet;
-use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class ExportLaporanTransaksiController extends Controller
 {
+    /**
+     * EXPORT FILTER (BASIC / DETAIL)
+     */
     public function exportLaporanTransaksi(ExportLaporanTransaksiRequest $request)
     {
         return $this->downloadReport(
@@ -20,70 +22,108 @@ class ExportLaporanTransaksiController extends Controller
             $request->penerima,
             $request->tanggal_awal,
             $request->tanggal_akhir,
-            $request->has('is_completed') // 🔥 FIX
+            $request->mode ?? 'basic'
         );
     }
 
-    public function downloadReport($jenisTransaksi, $pengirim, $penerima, $tanggalAwal, $tanggalAkhir, $isCompleted)
-    {
+    /**
+     * EXPORT SEMUA DATA (DEFAULT DETAIL)
+     */
+    public function exportSemua(Request $request)
+{
+    return $this->downloadReport(
+        $request->jenis_transaksi,
+        null,
+        null,
+        $request->tanggal_awal,
+        $request->tanggal_akhir,
+        $request->mode ?? 'All'
+    );
+}
+
+    /**
+     * CORE EXPORT LOGIC
+     */
+    public function downloadReport(
+        $jenisTransaksi,
+        $pengirim,
+        $penerima,
+        $tanggalAwal,
+        $tanggalAkhir,
+        $mode = 'basic'
+    ) {
+
         $query = Transaksi::query();
 
+        // ======================
+        // FILTER JENIS TRANSAKSI
+        // ======================
         if ($jenisTransaksi) {
             $query->where('jenis_transaksi', $jenisTransaksi);
         }
 
-        if ($jenisTransaksi == 'pemasukan' && $pengirim) {
-            $query->where('pengirim', 'like', '%' . $pengirim . '%');
+        // ======================
+        // FILTER PENGIRIM
+        // ======================
+        if ($pengirim) {
+            $query->where('pengirim', 'like', "%$pengirim%");
         }
 
-        if ($jenisTransaksi == 'pengeluaran' && $penerima) {
-            $query->where('penerima', 'like', '%' . $penerima . '%');
+        // ======================
+        // FILTER PENERIMA
+        // ======================
+        if ($penerima) {
+            $query->where('penerima', 'like', "%$penerima%");
         }
 
+        // ======================
+        // FILTER TANGGAL
+        // ======================
         if ($tanggalAwal && $tanggalAkhir) {
-            $tanggalAwal = Carbon::parse($tanggalAwal)->startOfDay();
-            $tanggalAkhir = Carbon::parse($tanggalAkhir)->endOfDay();
-
-            $query->whereBetween('created_at', [$tanggalAwal, $tanggalAkhir]);
+            $query->whereBetween('created_at', [
+                Carbon::parse($tanggalAwal)->startOfDay(),
+                Carbon::parse($tanggalAkhir)->endOfDay()
+            ]);
         }
 
-        // 🔥 SWITCH EXPORT
-        if ($isCompleted) {
+        // ======================
+        // LOAD RELASI ITEMS
+        // ======================
+        $transaksi = $query->with('items')->get();
 
-            // ✅ DETAIL (dengan items)
-            $transaksi = $query->with('items')->get();
+        // 🔥 DEBUG INI (UNTUK CEK ITEMS)
 
-            $export = new ExportDetailLaporanTransaksi(
-                $transaksi,
-                $jenisTransaksi,
-                $tanggalAwal,
-                $tanggalAkhir
-            );
 
-        } else {
+        // ======================
+        // PILIH MODE EXPORT
+        // ======================
+        $label = strtoupper($jenisTransaksi === 'pemasukan' ? 'MASUK' : 'KELUAR');
 
-            // ✅ BASIC (tanpa items)
-            $transaksi = $query->get();
+if ($mode === 'detail') {
 
-            $export = new ExportBasicLaporanTransaksi(
-                $transaksi,
-                $jenisTransaksi,
-                $tanggalAwal,
-                $tanggalAkhir
-            );
-        }
+    $export = new ExportDetailLaporanTransaksi(
+        $transaksi,
+        $jenisTransaksi,
+        $tanggalAwal,
+        $tanggalAkhir
+    );
+
+    $fileName = 'LAPORAN_TRANSAKSI_' . $label . '_DETAIL';
+
+} else {
+
+    $export = new ExportBasicLaporanTransaksi(
+        $transaksi,
+        $jenisTransaksi,
+        $tanggalAwal,
+        $tanggalAkhir
+    );
+
+    $fileName = 'LAPORAN_TRANSAKSI_' . $label . '_BASIC';
+}
 
         $spreadsheet = $export->generate();
 
-        $fileName = 'LAPORAN_' . strtoupper($jenisTransaksi);
-
-        if ($isCompleted) {
-            $fileName .= '_DETAIL';
-        }
-
-        return $export->download(
-            $spreadsheet,
-            $fileName . '.xlsx'
-        );
+        return $export->download($spreadsheet, $fileName . '.xlsx');
     }
 }

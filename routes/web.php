@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DataPangkalanController;
 use App\Http\Controllers\ExportLaporanTransaksiController;
 use App\Http\Controllers\KartuStokController;
 use App\Http\Controllers\KategoriProdukController;
@@ -14,8 +15,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('auth.login');
-});
+    return view('auth.landing');
+})->name('landing');
 
 Auth::routes();
 
@@ -37,8 +38,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/transaksi-masuk-detail/{id}', [TransaksiMasukController::class, 'getDetail']);
     });
 
-    Route::post('export-laporan-transaksi', [ExportLaporanTransaksiController::class, 'exportLaporanTransaksi'])->name
-    ('export-laporan-transaksi');
+    Route::post('export-laporan-transaksi', [ExportLaporanTransaksiController::class, 'exportLaporanTransaksi'])->name('export-laporan-transaksi');
+    Route::post('/transaksi/export-all', [ExportLaporanTransaksiController::class, 'exportSemua'])
+    ->name('transaksi.export-all');
 
     Route::resource('laporan-kenaikan-harga', LaporanKenaikanHargaController::class)->only(['index', 'update']);
 
@@ -47,6 +49,7 @@ Route::middleware('auth')->group(function () {
         Route::resource('produk', ProdukController::class);
         Route::resource('varian-produk', VarianProdukController::class)->only(['store', 'update', 'destroy']);
         Route::resource('stok-barang', StokBarangController::class)->only(['index']);
+        Route::resource('pangkalan', DataPangkalanController::class);
     });
 
     Route::get('/kartu-stok/{nomor_sku}', [KartuStokController::class, 'kartuStok'])->name('kartu-stok');
@@ -55,5 +58,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('transaksi-retur', TransaksiReturController::class)->only(['index', 'create', 'store', 'show']);
     
     Route::delete('/transaksi-masuk-clean', [TransaksiMasukController::class, 'cleanHistory'])->name('transaksi-masuk.clean');
+    Route::delete('/transaksi-keluar/clean', [TransaksiKeluarController::class, 'clean'])->name('transaksi-keluar.clean');
+    Route::delete('/transaksi-retur/clean', [TransaksiReturController::class, 'clean'])->name('transaksi-retur.clean');
 
 });

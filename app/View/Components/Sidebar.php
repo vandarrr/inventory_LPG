@@ -40,6 +40,10 @@ class Sidebar extends Component
                     [
                         'label' => 'Stok Barang',
                         'route' => 'master-data.stok-barang.index',
+                    ],
+                    [
+                        'label' => 'Data Pangkalan',
+                        'route' => 'master-data.pangkalan.index',
                     ]
                     // Tambahkan item dropdown lainnya di sini
                 ]

@@ -31,13 +31,13 @@
         </div>
 
         <div class="col-md-3 mb-3">
-            <div class="card shadow-sm border-0 bg-warning text-dark">
-                <div class="card-body">
-                    <small>Stok Menipis</small>
-                    <h3>{{ $stokMenipis->count() }}</h3>
-                </div>
-            </div>
+    <div class="card shadow-sm border-0 bg-warning text-dark">
+        <div class="card-body">
+            <small>Jumlah Pangkalan</small>
+            <h3>{{ $jumlahPangkalan }}</h3>
         </div>
+    </div>
+</div>
 
         <div class="col-md-3 mb-3">
             <div class="card shadow-sm border-0 bg-dark text-white">
@@ -61,39 +61,6 @@
     {{-- 📦 INSIGHT --}}
     <div class="row mt-4">
 
-        {{-- 🔥 TOP PRODUK --}}
-        <div class="col-md-6">
-            <div class="card shadow-sm">
-                <div class="card-header">Top Stok</div>
-                <div class="card-body">
-                    @foreach($topProduk as $item)
-                        <div class="d-flex justify-content-between">
-                            <span>{{ $item->produk->nama_produk }} {{ $item->nama_varian }}</span>
-                            <strong>{{ $item->stok_varian }}</strong>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-
-        {{-- ⚠️ STOK MENIPIS --}}
-        <div class="col-md-6">
-            <div class="card shadow-sm">
-                <div class="card-header text-danger">Stok Menipis</div>
-                <div class="card-body">
-                    @forelse($stokMenipis as $item)
-                        <div class="d-flex justify-content-between">
-                            <span>{{ $item->produk->nama_produk }} {{ $item->nama_varian }}</span>
-                            <strong class="text-danger">{{ $item->stok_varian }}</strong>
-                        </div>
-                    @empty
-                        <p class="text-muted">Semua stok aman</p>
-                    @endforelse
-                </div>
-            </div>
-        </div>
-
-    </div>
 
     {{-- 📋 TRANSAKSI --}}
     <div class="card mt-4 shadow-sm">

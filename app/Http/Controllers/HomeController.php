@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\VarianProduk;
+use App\Models\Pangkalan;
 use App\Models\Transaksi;
+use App\Models\VarianProduk;
 use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
@@ -16,16 +16,17 @@ class HomeController extends Controller
 
     public function index()
     {
-        // 🔷 TOTAL STOK (dari varian produk)
+        // 🔷 TOTAL STOK LPG
         $totalStok = VarianProduk::sum('stok_varian');
 
         // 🔷 TRANSAKSI HARI INI
-        $transaksiHariIni = Transaksi::whereDate('created_at', now())->count();
+        $transaksiHariIni = Transaksi::whereDate('created_at', today())
+            ->count();
 
-        // 🔷 TRANSAKSI TERBARU
-        $transaksiTerbaru = Transaksi::latest()->limit(5)->get();
+        // 🔷 JUMLAH PANGKALAN
+        $jumlahPangkalan = Pangkalan::count();
 
-        // 🔷 STOK PER PRODUK (untuk tabel dashboard)
+        // 🔷 JUMLAH PRODUK / VARIAN
         $stokPerProduk = VarianProduk::with('produk')
             ->get()
             ->map(function ($item) {
@@ -35,23 +36,33 @@ class HomeController extends Controller
                 ];
             });
 
-        // 🔷 TOP 5 STOK TERBANYAK
-        $topProduk = VarianProduk::with('produk')
-            ->orderByDesc('stok_varian')
+        // 🔷 TRANSAKSI TERBARU
+        $transaksiTerbaru = Transaksi::latest()
             ->limit(5)
             ->get();
 
-        // 🔷 STOK MENIPIS (≤ 10)
-        $stokMenipis = VarianProduk::with('produk')
-            ->where('stok_varian', '<=', 10)
-            ->get();
-
-        // 🔷 DATA GRAFIK (7 hari terakhir)
+        // 🔷 DATA GRAFIK TRANSAKSI
         $grafik = DB::table('transaksis')
             ->select(
                 DB::raw('DATE(created_at) as tanggal'),
-                DB::raw("SUM(CASE WHEN jenis_transaksi = 'pemasukan' THEN jumlah_barang ELSE 0 END) as masuk"),
-                DB::raw("SUM(CASE WHEN jenis_transaksi = 'pengeluaran' THEN jumlah_barang ELSE 0 END) as keluar")
+                DB::raw("
+                    SUM(
+                        CASE
+                            WHEN jenis_transaksi = 'pemasukan'
+                            THEN jumlah_barang
+                            ELSE 0
+                        END
+                    ) as masuk
+                "),
+                DB::raw("
+                    SUM(
+                        CASE
+                            WHEN jenis_transaksi = 'pengeluaran'
+                            THEN jumlah_barang
+                            ELSE 0
+                        END
+                    ) as keluar
+                ")
             )
             ->groupBy('tanggal')
             ->orderBy('tanggal', 'ASC')
@@ -61,10 +72,9 @@ class HomeController extends Controller
         return view('home', compact(
             'totalStok',
             'transaksiHariIni',
-            'transaksiTerbaru',
+            'jumlahPangkalan',
             'stokPerProduk',
-            'topProduk',
-            'stokMenipis',
+            'transaksiTerbaru',
             'grafik'
         ));
     }

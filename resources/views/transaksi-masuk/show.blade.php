@@ -24,7 +24,7 @@
                         <tr>
                             <th>No</th>
                             <th>Nama Barang</th>
-                            <th>Nomor Batck</th>
+                            <th>Nomor Batch</th>
                             <th>Jumlah</th>
                             <th>Harga Satuan</th>
                             <th>Total Harga</th>

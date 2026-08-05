@@ -183,7 +183,7 @@ class TransaksiMasukController extends Controller
     public function cleanHistory()
     {
         // batas: 3 bulan terakhir
-        $tanggal = now()->subDays(2);
+        $tanggal = now()->subMonths(3);
 
         $transaksiList = Transaksi::with('items')
             ->where('jenis_transaksi', $this->jenisTransaksi)
