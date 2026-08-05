@@ -4,17 +4,17 @@ Inventory Management System adalah aplikasi berbasis web yang dirancang untuk me
 
 Aplikasi ini membantu proses pengelolaan stok, produk, transaksi barang masuk dan keluar, retur, data pangkalan, serta laporan. Dengan adanya sistem ini, proses pencatatan yang sebelumnya dilakukan secara manual dapat dilakukan secara digital sehingga informasi stok dan transaksi dapat dipantau dengan lebih mudah.
 
-✨ Features
-📊 Dashboard – Menampilkan ringkasan stok, transaksi, pemasukan, pengeluaran, dan informasi penting lainnya.
-📦 Product Management – Mengelola data produk, kategori produk, dan varian LPG.
-📥 Incoming Transactions – Mencatat dan mengelola transaksi barang masuk.
-📤 Outgoing Transactions – Mencatat transaksi distribusi atau barang keluar.
-🔄 Return Transactions – Mengelola data barang yang dikembalikan.
-🏪 Pangkalan Management – Mengelola data pangkalan, pemilik, kontak, alamat, dan kuota LPG.
-📋 Stock Management – Memantau jumlah stok LPG berdasarkan produk dan varian.
-📈 Stock Card – Menampilkan riwayat perubahan stok barang.
-📑 Reports – Menampilkan laporan transaksi dan aktivitas inventory.
-📥 Export Report – Mendukung export laporan untuk kebutuhan dokumentasi dan administrasi.
+* ✨ Features
+* 📊 Dashboard – Menampilkan ringkasan stok, transaksi, pemasukan, pengeluaran, dan informasi penting lainnya.
+* 📦 Product Management – Mengelola data produk, kategori produk, dan varian LPG.
+* 📥 Incoming Transactions – Mencatat dan mengelola transaksi barang masuk.
+* 📤 Outgoing Transactions – Mencatat transaksi distribusi atau barang keluar.
+* 🔄 Return Transactions – Mengelola data barang yang dikembalikan.
+* 🏪 Pangkalan Management – Mengelola data pangkalan, pemilik, kontak, alamat, dan kuota LPG.
+* 📋 Stock Management – Memantau jumlah stok LPG berdasarkan produk dan varian.
+* 📈 Stock Card – Menampilkan riwayat perubahan stok barang.
+* 📑 Reports – Menampilkan laporan transaksi dan aktivitas inventory.
+* 📥 Export Report – Mendukung export laporan untuk kebutuhan dokumentasi dan administrasi.
 
 🛠️ Built With
 Laravel
