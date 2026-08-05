@@ -43,6 +43,20 @@ Aplikasi ini membantu proses pengelolaan stok, produk, transaksi barang masuk da
 * Kartu Stok
 * Laporan
 
+## 🎯 Project Purpose
+
+Sistem ini dikembangkan untuk membantu PT Gema Bumi Arta dalam melakukan digitalisasi proses pengelolaan inventory LPG. Sistem berfokus pada pengelolaan data stok, transaksi, distribusi pangkalan, dan laporan sehingga informasi inventory dapat dikelola secara lebih terorganisir.
+
+## 👨‍💻 Developer
+
+Rizky Maulana Dzuhy
+
+GitHub: @vandarrr
+
+Inventory Management System – PT Gema Bumi Arta
+Digitalize Inventory, Simplify Management.
+
+Tonton Fitur Lengkapnya di Link berikut : https://youtu.be/Z6nLnJBZwb8?si=DTCLC-BV12Rsi4j0
 
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
