@@ -1,3 +1,47 @@
+📦 Inventory Management System – PT Gema Bumi Arta
+
+Inventory Management System adalah aplikasi berbasis web yang dirancang untuk membantu PT Gema Bumi Arta dalam mengelola persediaan dan distribusi LPG secara lebih terstruktur, cepat, dan efisien.
+
+Aplikasi ini membantu proses pengelolaan stok, produk, transaksi barang masuk dan keluar, retur, data pangkalan, serta laporan. Dengan adanya sistem ini, proses pencatatan yang sebelumnya dilakukan secara manual dapat dilakukan secara digital sehingga informasi stok dan transaksi dapat dipantau dengan lebih mudah.
+
+✨ Features
+📊 Dashboard – Menampilkan ringkasan stok, transaksi, pemasukan, pengeluaran, dan informasi penting lainnya.
+📦 Product Management – Mengelola data produk, kategori produk, dan varian LPG.
+📥 Incoming Transactions – Mencatat dan mengelola transaksi barang masuk.
+📤 Outgoing Transactions – Mencatat transaksi distribusi atau barang keluar.
+🔄 Return Transactions – Mengelola data barang yang dikembalikan.
+🏪 Pangkalan Management – Mengelola data pangkalan, pemilik, kontak, alamat, dan kuota LPG.
+📋 Stock Management – Memantau jumlah stok LPG berdasarkan produk dan varian.
+📈 Stock Card – Menampilkan riwayat perubahan stok barang.
+📑 Reports – Menampilkan laporan transaksi dan aktivitas inventory.
+📥 Export Report – Mendukung export laporan untuk kebutuhan dokumentasi dan administrasi.
+
+🛠️ Built With
+Laravel
+PHP
+MySQL
+Blade
+Tailwind CSS
+JavaScript
+Laragon
+Git & GitHub
+
+📱 Main Menu
+Dashboard
+Master Data
+Kategori Produk
+Produk
+Varian Produk
+Data Pangkalan
+Transaksi
+Barang Masuk
+Barang Keluar
+Retur
+Stok Barang
+Kartu Stok
+Laporan
+
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
