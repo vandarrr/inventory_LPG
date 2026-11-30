@@ -3,23 +3,28 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-       User::create([
-        'name' => env('USER_NAME'),
-        'email' => env('USER_EMAIL'),
-        'password' => Hash::make(env('USER_PASSWORD')),
-       ]);
+        // Akun Administrator
+        User::updateOrCreate(
+            ['email' => env('USER_EMAIL', 'admin@admin.com')],
+            [
+                'name' => env('USER_NAME', 'Administrator'),
+                'password' => Hash::make(
+                    env('USER_PASSWORD', 'admin321')
+                ),
+            ]
+        );
+
+        // Produk LPG 3 Kg
+        $this->call(ProdukSeeder::class);
+
+        // Produk dan kriteria LPG Non-Subsidi
+        $this->call(NonSubsidiSeeder::class);
     }
 }

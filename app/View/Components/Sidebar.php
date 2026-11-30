@@ -8,113 +8,232 @@ use Illuminate\View\Component;
 
 class Sidebar extends Component
 {
-    /**
-     * Create a new component instance.
-     */
     public $links;
+
     public function __construct()
     {
         $this->links = [
+
+            /*
+            |--------------------------------------------------------------------------
+            | DASHBOARD
+            |--------------------------------------------------------------------------
+            */
+
             [
-                'label' => 'Dashboard Analitik',
+                'label' => 'Dashboard',
                 'route' => 'home',
                 'is_active' => request()->routeIs('home'),
-                'icon' => 'fas fa-chart-line',
-                'is_dropdown' => false
+                'icon' => 'fas fa-home',
+                'is_dropdown' => false,
             ],
+
+            /*
+            |--------------------------------------------------------------------------
+            | PERSEDIAAN
+            |--------------------------------------------------------------------------
+            */
+
             [
-                'label' => 'Master Data',
+                'label' => 'Persediaan',
                 'route' => '#',
-                'is_active' => request()->routeIs('master-data.*'),
-                'icon' => 'fas fa-database',
+                'is_active' => request()->routeIs(
+                    'master-data.produk.*',
+                    'master-data.varian-produk.*',
+                    'stok-pangkalan.*',
+                    'stok-return.*'
+                ),
+                'icon' => 'fas fa-boxes',
                 'is_dropdown' => true,
+
                 'items' => [
-                    [
-                        'label' => 'Kategori Produk',
-                        'route' => 'master-data.kategori-produk.index',
-                    ],
+
                     [
                         'label' => 'Data Produk',
                         'route' => 'master-data.produk.index',
+                        'is_active' => request()->routeIs(
+                            'master-data.produk.*',
+                            'master-data.varian-produk.*'
+                        ),
                     ],
+
                     [
-                        'label' => 'Stok Barang',
-                        'route' => 'master-data.stok-barang.index',
+                        'label' => 'Stok Pangkalan',
+                        'route' => 'stok-pangkalan.index',
+                        'is_active' => request()->routeIs('stok-pangkalan.*'),
                     ],
+
                     [
-                        'label' => 'Data Pangkalan',
-                        'route' => 'master-data.pangkalan.index',
-                    ]
-                    // Tambahkan item dropdown lainnya di sini
-                ]
+                        'label' => 'Stok Return',
+                        'route' => 'stok-return.index',
+                        'is_active' => request()->routeIs('stok-return.*'),
+                    ],
+
+                ],
             ],
+
+            /*
+            |--------------------------------------------------------------------------
+            | DATA PANGKALAN
+            |--------------------------------------------------------------------------
+            */
+
             [
-                'label' => 'Transaksi Masuk',
+                'label' => 'Data Pangkalan',
+                'route' => 'master-data.pangkalan.index',
+                'is_active' => request()->routeIs(
+                    'master-data.pangkalan.*'
+                ),
+                'icon' => 'fas fa-store',
+                'is_dropdown' => false,
+            ],
+
+            /*
+            |--------------------------------------------------------------------------
+            | TRANSAKSI PANGKALAN
+            |--------------------------------------------------------------------------
+            */
+
+            [
+                'label' => 'Pangkalan',
                 'route' => '#',
-                'is_active' => request()->routeIs('transaksi-masuk.*'),
-                'icon' => 'fas fa-truck-loading',
+                'is_active' => request()->routeIs('pangkalan.*'),
+                'icon' => 'fas fa-truck',
                 'is_dropdown' => true,
+
                 'items' => [
+
                     [
-                        'label' => 'Transaksi Baru',
-                        'route' => 'transaksi-masuk.create',
+                        'label' => 'Transaksi Masuk',
+                        'route' => 'pangkalan.transaksi-masuk.index',
+                        'is_active' => request()->routeIs(
+                            'pangkalan.transaksi-masuk.*'
+                        ),
                     ],
+
                     [
-                        'label' => 'Data Transaksi',
-                        'route' => 'transaksi-masuk.index',
+                        'label' => 'Transaksi Keluar',
+                        'route' => 'pangkalan.transaksi-keluar.index',
+                        'is_active' => request()->routeIs(
+                            'pangkalan.transaksi-keluar.*'
+                        ),
                     ],
-                    // Tambahkan item dropdown lainnya di sini
-                ]
+
+                    [
+                        'label' => 'History',
+                        'route' => 'pangkalan.history.index',
+                        'is_active' => request()->routeIs(
+                            'pangkalan.history.*'
+                        ),
+                    ],
+
+                ],
             ],
+
+            /*
+            |--------------------------------------------------------------------------
+            | TRANSAKSI RETURN
+            |--------------------------------------------------------------------------
+            */
+
             [
-                'label' => 'Transaksi Keluar',
+                'label' => 'Return',
                 'route' => '#',
-                'is_active' => request()->routeIs('transaksi-keluar.*'),
-                'icon' => 'fas fa-dollar-sign',
-                'is_dropdown' => true,
-                'items' => [
-                    [
-                        'label' => 'Transaksi Baru',
-                        'route' => 'transaksi-keluar.create',
-                    ],
-                    [
-                        'label' => 'Data Transaksi',
-                        'route' => 'transaksi-keluar.index',
-                    ],
-                    // Tambahkan item dropdown lainnya di sini
-                ]
-            ],
-            [
-                'label' => 'Transaksi Retur',
-                'route' => '#',
-                'is_active' => request()->routeIs('transaksi-retur.*'),
+                'is_active' => request()->routeIs('return.*'),
                 'icon' => 'fas fa-exchange-alt',
                 'is_dropdown' => true,
+
                 'items' => [
+
                     [
-                        'label' => 'Transaksi Baru',
-                        'route' => 'transaksi-retur.create',
+                        'label' => 'Transaksi Masuk - Truk',
+                        'route' => 'return.transaksi-masuk.index',
+                        'is_active' => request()->routeIs(
+                            'return.transaksi-masuk.*'
+                        ),
                     ],
+
                     [
-                        'label' => 'Data Transaksi',
-                        'route' => 'transaksi-retur.index',
+                        'label' => 'Transaksi Keluar - PickUp',
+                        'route' => 'return.transaksi-keluar.index',
+                        'is_active' => request()->routeIs(
+                            'return.transaksi-keluar.*'
+                        ),
                     ],
-                    // Tambahkan item dropdown lainnya di sini
-                ]
+
+                    [
+                        'label' => 'History',
+                        'route' => 'return.history.index',
+                        'is_active' => request()->routeIs(
+                            'return.history.*'
+                        ),
+                    ],
+
+                ],
             ],
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | LPG NON-SUBSIDI
+            |--------------------------------------------------------------------------
+            */
+
             [
-                'label' => 'Laporan Kenaikan Harga',
-                'route' => 'laporan-kenaikan-harga.index',
-                'is_active' => request()->routeIs('laporan-kenaikan-harga'),
-                'icon' => 'fas fa-level-up-alt',
-                'is_dropdown' => false
+                'label' => 'LPG Non-Subsidi',
+                'route' => '#',
+                'is_active' => request()->routeIs('non-subsidi.*'),
+                'icon' => 'fas fa-fire',
+                'is_dropdown' => true,
+
+                'items' => [
+
+                    [
+                        'label' => 'Data Produk',
+                        'route' => 'non-subsidi.produk.index',
+                        'is_active' => request()->routeIs(
+                            'non-subsidi.produk.*'
+                        ),
+                    ],
+
+                    [
+                        'label' => 'Barang Masuk',
+                        'route' => 'non-subsidi.barang-masuk.index',
+                        'is_active' => request()->routeIs(
+                            'non-subsidi.barang-masuk.*'
+                        ),
+                    ],
+
+                    [
+                        'label' => 'Barang Keluar',
+                        'route' => 'non-subsidi.barang-keluar.index',
+                        'is_active' => request()->routeIs(
+                            'non-subsidi.barang-keluar.*'
+                        ),
+                    ],
+
+                    [
+                        'label' => 'Permintaan Pelanggan',
+                        'route' => 'non-subsidi.permintaan.index',
+                        'is_active' => request()->routeIs(
+                            'non-subsidi.permintaan.*'
+                        ),
+                    ],
+
+                    [
+                        'label' => 'Analisis SAW',
+                        'route' => 'non-subsidi.saw.index',
+                        'is_active' => request()->routeIs('non-subsidi.saw.*'),
+                    ],
+
+                ],
             ],
-            ];
+
+
+
+        ];
     }
 
-    /**
-     * Get the view / contents that represent the component.
-     */
     public function render(): View|Closure|string
     {
         return view('components.sidebar');
