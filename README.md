@@ -30,18 +30,23 @@ Aplikasi ini membantu proses pengelolaan stok, produk, transaksi barang masuk da
 
 ## 📱 Main Menu
 * Dashboard
-* Master Data
-* Kategori Produk
-* Produk
-* Varian Produk
+* Persediaan
+* Data Produk
+* Stok Pangkalan
+* Stok Return
 * Data Pangkalan
-* Transaksi
+* Transaksi Pangkalan
 * Barang Masuk
 * Barang Keluar
-* Retur
-* Stok Barang
-* Kartu Stok
+* Transaksi Return
+* Return Masuk
+* Return Keluan
+* History
 * Laporan
+* Export Excel & PDF
+* Pengaturan
+* Profil Admin
+* Keamanan Akun
 
 ## 🎯 Project Purpose
 
