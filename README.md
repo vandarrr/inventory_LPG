@@ -26,9 +26,7 @@ Berikut adalah dokumentasi tampilan aplikasi Inventory Management System PT Gema
 
 ### 📊 Dashboard
 
-\<p align="center">
-&#x20; \<img src="screenshots/dashboard.webp" width="100%" alt="Dashboard Inventory">
-\</p>
+\<p align="center">   \<img src="screenshots/dashboard.webp" width="100%" alt="Dashboard Inventory"> \</p>
 
 ### 📦 Data Produk
 
@@ -79,6 +77,8 @@ Berikut adalah dokumentasi tampilan aplikasi Inventory Management System PT Gema
 - 📷 **Transaction Documentation** – Menyimpan dan menampilkan dokumentasi foto transaksi.
 - ⚙️ **Account Settings** – Mengelola profil admin dan keamanan akun.
 
+---
+
 ## 🛠️ Built With
 
 | Technology         | Description                    |
@@ -93,6 +93,8 @@ Berikut adalah dokumentasi tampilan aplikasi Inventory Management System PT Gema
 | Laragon            | Local development environment  |
 | Visual Studio Code | Code editor                    |
 | Git & GitHub       | Version control and repository |
+
+---
 
 ## 📱 Main Menu
 
@@ -127,6 +129,8 @@ Berikut adalah dokumentasi tampilan aplikasi Inventory Management System PT Gema
    - Profil Admin
    - Keamanan Akun
 
+---
+
 ## 🔐 Authentication & Account Settings
 
 Aplikasi dilengkapi dengan sistem autentikasi untuk membatasi akses ke halaman pengelolaan inventory.
@@ -138,6 +142,8 @@ Fitur pengaturan akun meliputi:
 - Perubahan password.
 - Validasi password lama sebelum mengganti password.
 - Notifikasi ketika proses login gagal.
+
+---
 
 ## 🎯 Project Purpose
 
@@ -153,13 +159,17 @@ Tujuan utama pengembangan aplikasi:
 - Mempermudah pembuatan laporan inventory.
 - Mendukung proses administrasi perusahaan secara digital.
 
+---
+
 ## 👨‍💻 Developer
 
-**Rizky Maulana Dzuhy**
+**Rizky Maulana Dzuhry**
 
 GitHub: [@vandarrr](https://github.com/vandarrr)
 
 Project: Inventory Management System – PT Gema Bumi Arta
+
+---
 
 ## 🎥 Project Demonstration
 
@@ -167,17 +177,37 @@ Tonton video demonstrasi untuk melihat fitur dan cara kerja aplikasi:
 
 [▶️ Watch Full Feature Demonstration](https://youtu.be/Z6nLnJBZwb8?si=DTCLC-BV12Rsi4j0)
 
+---
+
 ## 🚀 Framework
 
 Aplikasi ini dikembangkan menggunakan [Laravel](https://laravel.com), framework PHP untuk membangun aplikasi web yang modern dan terstruktur.
 
-\<p align="center">   \<a href="[https://laravel.com](https://laravel.com)" target="\_blank">     \<img src="[https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg](https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg)" width="350" alt="Laravel Logo">   \</a> \</p>
+\<p align="center">
+&#x20; \<a href="[https://laravel.com](https://laravel.com)" target="\_blank">
+&#x20;   \<img src="[https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg](https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg)" width="350" alt="Laravel Logo">
+&#x20; \</a>
+\</p>
 
-\<p align="center">   \<a href="[https://github.com/laravel/framework/actions](https://github.com/laravel/framework/actions)">     \<img src="[https://github.com/laravel/framework/workflows/tests/badge.svg](https://github.com/laravel/framework/workflows/tests/badge.svg)" alt="Build Status">   \</a>   \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">     \<img src="[https://img.shields.io/packagist/dt/laravel/framework](https://img.shields.io/packagist/dt/laravel/framework)" alt="Total Downloads">   \</a>   \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">     \<img src="[https://img.shields.io/packagist/v/laravel/framework](https://img.shields.io/packagist/v/laravel/framework)" alt="Latest Stable Version">   \</a>   \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">     \<img src="[https://img.shields.io/packagist/l/laravel/framework](https://img.shields.io/packagist/l/laravel/framework)" alt="License">   \</a> \</p>
+\<p align="center">
+&#x20; \<a href="[https://github.com/laravel/framework/actions](https://github.com/laravel/framework/actions)">
+&#x20;   \<img src="[https://github.com/laravel/framework/workflows/tests/badge.svg](https://github.com/laravel/framework/workflows/tests/badge.svg)" alt="Build Status">
+&#x20; \</a>
+&#x20; \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">
+&#x20;   \<img src="[https://img.shields.io/packagist/dt/laravel/framework](https://img.shields.io/packagist/dt/laravel/framework)" alt="Total Downloads">
+&#x20; \</a>
+&#x20; \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">
+&#x20;   \<img src="[https://img.shields.io/packagist/v/laravel/framework](https://img.shields.io/packagist/v/laravel/framework)" alt="Latest Stable Version">
+&#x20; \</a>
+&#x20; \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">
+&#x20;   \<img src="[https://img.shields.io/packagist/l/laravel/framework](https://img.shields.io/packagist/l/laravel/framework)" alt="License">
+&#x20; \</a>
+\</p>
 
 ---
 
 \<p align="center">
-&#x20; \<strong>Inventory Management System – PT Gema Bumi Arta\</strong>\<br>
+&#x20; \<strong>Inventory Management System – PT Gema Bumi Arta\</strong>
+&#x20; \<br>
 &#x20; Digitalize Inventory, Simplify Management.
 \</p>
