@@ -1,12 +1,8 @@
 # 📦 Inventory Management System – PT Gema Bumi Arta
 
-\<p align="center">
-&#x20; \<img width="100%" alt="PT Gema Bumi Arta Inventory Management System" src="[https://github.com/user-attachments/assets/3cffe284-3b06-4e68-95ec-32dd7f0c8c02](https://github.com/user-attachments/assets/3cffe284-3b06-4e68-95ec-32dd7f0c8c02)" />
-\</p>
+\<p align="center">   \<img width="100%" alt="PT Gema Bumi Arta Inventory Management System" src="[https://github.com/user-attachments/assets/3cffe284-3b06-4e68-95ec-32dd7f0c8c02](https://github.com/user-attachments/assets/3cffe284-3b06-4e68-95ec-32dd7f0c8c02)"> \</p>
 
-\<p align="center">
-&#x20; \<strong>Digitalize Inventory, Simplify Management.\</strong>
-\</p>
+\<p align="center">   \<strong>Digitalize Inventory, Simplify Management.\</strong> \</p>
 
 Inventory Management System adalah aplikasi berbasis web yang dikembangkan untuk membantu **PT Gema Bumi Arta** dalam mengelola persediaan dan distribusi LPG secara lebih terstruktur, cepat, dan efisien.
 
@@ -26,7 +22,9 @@ Berikut adalah dokumentasi tampilan aplikasi Inventory Management System PT Gema
 
 ### 📊 Dashboard
 
-\<p align="center">   \<img src="screenshots/dashboard.webp" width="100%" alt="Dashboard Inventory"> \</p>
+\<p align="center">
+&#x20; \<img src="screenshots/dashboard.webp" width="100%" alt="Dashboard Inventory">
+\</p>
 
 ### 📦 Data Produk
 
@@ -63,17 +61,17 @@ Berikut adalah dokumentasi tampilan aplikasi Inventory Management System PT Gema
 ## ✨ Features
 
 - 📊 **Dashboard** – Menampilkan ringkasan informasi inventory, stok, transaksi, pemasukan, dan pengeluaran.
-- 📦 **Product Management** – Mengelola data produk dan informasi produk LPG 3 Kg.
+- 📦 **Product Management** – Mengelola data produk LPG 3 Kg.
 - 📋 **Stock Management** – Memantau ketersediaan stok barang.
 - 📥 **Incoming Transactions** – Mencatat transaksi barang masuk.
 - 📤 **Outgoing Transactions** – Mencatat transaksi barang keluar dan distribusi.
 - 🏪 **Pangkalan Management** – Mengelola informasi pangkalan, pemilik, kontak, alamat, dan kuota LPG.
 - 🔄 **Return Management** – Mengelola transaksi barang retur, baik barang masuk maupun keluar.
-- 📚 **Transaction History** – Menampilkan riwayat transaksi dengan filter berdasarkan periode dan informasi transaksi.
-- 📈 **Stock Card** – Menampilkan riwayat perubahan stok untuk membantu pemantauan persediaan.
+- 📚 **Transaction History** – Menampilkan riwayat transaksi dengan filter berdasarkan periode.
+- 📈 **Stock Card** – Menampilkan riwayat perubahan stok.
 - 📑 **Reports** – Menyediakan laporan transaksi dan aktivitas inventory.
-- 📥 **Export Excel & PDF** – Mengunduh laporan untuk kebutuhan dokumentasi dan administrasi.
-- 🖨️ **Print Report** – Mencetak laporan secara langsung melalui browser.
+- 📥 **Export Excel & PDF** – Mengunduh laporan untuk dokumentasi dan administrasi.
+- 🖨️ **Print Report** – Mencetak laporan melalui browser.
 - 📷 **Transaction Documentation** – Menyimpan dan menampilkan dokumentasi foto transaksi.
 - ⚙️ **Account Settings** – Mengelola profil admin dan keamanan akun.
 
