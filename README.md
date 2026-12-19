@@ -5,21 +5,67 @@
 \</p>
 
 \<p align="center">
-&#x20; \*\*Digitalize Inventory, Simplify Management.\*\*
+&#x20; \<strong>Digitalize Inventory, Simplify Management.\</strong>
 \</p>
 
 Inventory Management System adalah aplikasi berbasis web yang dikembangkan untuk membantu **PT Gema Bumi Arta** dalam mengelola persediaan dan distribusi LPG secara lebih terstruktur, cepat, dan efisien.
 
 Aplikasi ini menyediakan sistem pengelolaan stok, data produk, transaksi barang masuk dan keluar, distribusi ke pangkalan, retur barang, hingga laporan inventory. Seluruh proses pencatatan dilakukan secara digital sehingga informasi stok dan aktivitas transaksi dapat dipantau dengan lebih mudah, akurat, dan terorganisir.
 
-Sistem ini juga dilengkapi dengan dashboard informatif, riwayat transaksi, dokumentasi transaksi, serta fitur ekspor laporan untuk mendukung kebutuhan operasional dan administrasi perusahaan.
+---
+
+## 📸 Website Preview
+
+Berikut adalah dokumentasi tampilan aplikasi Inventory Management System PT Gema Bumi Arta.
+
+### 🏠 Landing Page
+
+\<p align="center">
+&#x20; \<img src="screenshots/landing-page.webp" width="100%" alt="Landing Page PT Gema Bumi Arta">
+\</p>
+
+### 📊 Dashboard
+
+\<p align="center">
+&#x20; \<img src="screenshots/dashboard.webp" width="100%" alt="Dashboard Inventory">
+\</p>
+
+### 📦 Data Produk
+
+\<p align="center">
+&#x20; \<img src="screenshots/data-produk.webp" width="100%" alt="Halaman Data Produk LPG 3 Kg">
+\</p>
+
+### 🏪 Data Pangkalan
+
+\<p align="center">
+&#x20; \<img src="screenshots/data-pangkalan.webp" width="100%" alt="Halaman Data Pangkalan">
+\</p>
+
+### 📥 Transaksi Masuk Pangkalan
+
+\<p align="center">
+&#x20; \<img src="screenshots/transaksi-masuk-pangkalan.webp" width="100%" alt="Halaman Transaksi Masuk Pangkalan">
+\</p>
+
+### 🔄 History Return
+
+\<p align="center">
+&#x20; \<img src="screenshots/history-return.webp" width="100%" alt="Halaman History Return">
+\</p>
+
+### 🔐 Keamanan Akun
+
+\<p align="center">
+&#x20; \<img src="screenshots/keamanan-akun.webp" width="100%" alt="Halaman Keamanan Akun">
+\</p>
 
 ---
 
 ## ✨ Features
 
 - 📊 **Dashboard** – Menampilkan ringkasan informasi inventory, stok, transaksi, pemasukan, dan pengeluaran.
-- 📦 **Product Management** – Mengelola data produk dan informasi produk LPG.
+- 📦 **Product Management** – Mengelola data produk dan informasi produk LPG 3 Kg.
 - 📋 **Stock Management** – Memantau ketersediaan stok barang.
 - 📥 **Incoming Transactions** – Mencatat transaksi barang masuk.
 - 📤 **Outgoing Transactions** – Mencatat transaksi barang keluar dan distribusi.
@@ -34,8 +80,6 @@ Sistem ini juga dilengkapi dengan dashboard informatif, riwayat transaksi, dokum
 - ⚙️ **Account Settings** – Mengelola profil admin dan keamanan akun.
 
 ## 🛠️ Built With
-
-Teknologi dan tools yang digunakan dalam pengembangan aplikasi:
 
 | Technology         | Description                    |
 | ------------------ | ------------------------------ |
@@ -52,44 +96,33 @@ Teknologi dan tools yang digunakan dalam pengembangan aplikasi:
 
 ## 📱 Main Menu
 
-Struktur menu utama aplikasi:
-
 1. **Dashboard**
 
    - Ringkasan informasi inventory dan aktivitas transaksi.
 
-2. **Produk**
+2. **Persediaan**
 
-   - Pengelolaan data produk.
+   - Data Produk
+   - Stok Pangkalan
+   - Stok Return
 
-3. **Stok**
+3. **Data Pangkalan**
 
-   - Pemantauan persediaan barang.
+   - Pengelolaan informasi pangkalan.
 
-4. **Data Pangkalan**
-
-   - Pengelolaan data dan informasi pangkalan.
-
-5. **Pangkalan**
+4. **Pangkalan**
 
    - Transaksi Masuk
    - Transaksi Keluar
    - History Pangkalan
 
-6. **Return**
+5. **Return**
 
-   - Return Masuk
-   - Return Keluar
+   - Transaksi Masuk
+   - Transaksi Keluar
    - History Return
 
-7. **Laporan**
-
-   - Laporan transaksi
-   - Export Excel
-   - Export PDF
-   - Print laporan
-
-8. **Pengaturan**
+6. **Pengaturan**
 
    - Profil Admin
    - Keamanan Akun
@@ -128,15 +161,11 @@ GitHub: [@vandarrr](https://github.com/vandarrr)
 
 Project: Inventory Management System – PT Gema Bumi Arta
 
----
-
 ## 🎥 Project Demonstration
 
 Tonton video demonstrasi untuk melihat fitur dan cara kerja aplikasi:
 
 [▶️ Watch Full Feature Demonstration](https://youtu.be/Z6nLnJBZwb8?si=DTCLC-BV12Rsi4j0)
-
----
 
 ## 🚀 Framework
 
@@ -144,25 +173,11 @@ Aplikasi ini dikembangkan menggunakan [Laravel](https://laravel.com), framework 
 
 \<p align="center">   \<a href="[https://laravel.com](https://laravel.com)" target="\_blank">     \<img src="[https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg](https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg)" width="350" alt="Laravel Logo">   \</a> \</p>
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/laravel/framework/actions](https://github.com/laravel/framework/actions)">
-&#x20;   \<img src="[https://github.com/laravel/framework/workflows/tests/badge.svg](https://github.com/laravel/framework/workflows/tests/badge.svg)" alt="Build Status">
-&#x20; \</a>
-&#x20; \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">
-&#x20;   \<img src="[https://img.shields.io/packagist/dt/laravel/framework](https://img.shields.io/packagist/dt/laravel/framework)" alt="Total Downloads">
-&#x20; \</a>
-&#x20; \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">
-&#x20;   \<img src="[https://img.shields.io/packagist/v/laravel/framework](https://img.shields.io/packagist/v/laravel/framework)" alt="Latest Stable Version">
-&#x20; \</a>
-&#x20; \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">
-&#x20;   \<img src="[https://img.shields.io/packagist/l/laravel/framework](https://img.shields.io/packagist/l/laravel/framework)" alt="License">
-&#x20; \</a>
-\</p>
+\<p align="center">   \<a href="[https://github.com/laravel/framework/actions](https://github.com/laravel/framework/actions)">     \<img src="[https://github.com/laravel/framework/workflows/tests/badge.svg](https://github.com/laravel/framework/workflows/tests/badge.svg)" alt="Build Status">   \</a>   \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">     \<img src="[https://img.shields.io/packagist/dt/laravel/framework](https://img.shields.io/packagist/dt/laravel/framework)" alt="Total Downloads">   \</a>   \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">     \<img src="[https://img.shields.io/packagist/v/laravel/framework](https://img.shields.io/packagist/v/laravel/framework)" alt="Latest Stable Version">   \</a>   \<a href="[https://packagist.org/packages/laravel/framework](https://packagist.org/packages/laravel/framework)">     \<img src="[https://img.shields.io/packagist/l/laravel/framework](https://img.shields.io/packagist/l/laravel/framework)" alt="License">   \</a> \</p>
 
 ---
 
 \<p align="center">
-&#x20; \*\*Inventory Management System – PT Gema Bumi Arta\*\*
-&#x20; \<br>
+&#x20; \<strong>Inventory Management System – PT Gema Bumi Arta\</strong>\<br>
 &#x20; Digitalize Inventory, Simplify Management.
 \</p>
